@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedMarket NWU — Medical Marketplace for MBBS Students</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+:root {
+  --cream: #F5F0E8;
+  --ink: #1A1A2E;
+  --red: #C0392B;
+  --red-light: #E74C3C;
+  --gold: #D4A843;
+  --muted: #6B6B7B;
+  --white: #FFFFFF;
+  --card-bg: #FDFAF4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5%;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26,26,46,0.08);
+  animation: slideDown .6s ease forwards;
+}
+@keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.logo {
+  display: flex; align-items: center; gap: .7rem;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: white;
+}
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--ink);
+}
+.logo-text span { color: var(--red); }
+
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav ul a {
+  text-decoration: none; color: var(--muted);
+  font-size: .9rem; font-weight: 500;
+  transition: color .2s;
+}
+nav ul a:hover { color: var(--red); }
+
+.nav-cta {
+  background: var(--ink); color: white !important;
+  padding: .5rem 1.4rem; border-radius: 50px;
+}
+.nav-cta:hover { background: var(--red) !important; color: white !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 7rem 5% 4rem;
+  gap: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(192,57,43,.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(192,57,43,.1); color: var(--red);
+  font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+  padding: .4rem 1rem; border-radius: 50px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .8s .2s both;
+}
+.hero-badge::before { content: '✦'; }
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  animation: fadeUp .8s .3s both;
+}
+.hero h1 em { color: var(--red); font-style: normal; }
+
+.hero p {
+  margin-top: 1.4rem;
+  font-size: 1.05rem; color: var(--muted);
+  line-height: 1.7; max-width: 480px;
+  animation: fadeUp .8s .4s both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap;
+  animation: fadeUp .8s .5s both;
+}
+
+.btn-primary {
+  background: var(--red); color: white;
+  padding: .85rem 2rem; border-radius: 50px;
+  font-size: .95rem; font-weight: 600;
+  text-decoration: none;
+  transition: all .25s;
+  box-shadow: 0 4px 20px rgba(192,57,43,.35);
+}
+.btn-primary:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(192,57,43,.4); }
+
+.btn-secondary {
+  background: transparent; color: var(--ink);
+  padding: .85rem 2rem; border-radius: 50px;
+  font-size: .95rem; font-weight: 600;
+  text-decoration: none; border: 2px solid var(--ink);
+  transition: all .25s;
+}
+.btn-secondary:hover { background: var(--ink); color: white; }
+
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-top: 3rem;
+  animation: fadeUp .8s .6s both;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 700; color: var(--ink);
+}
+.stat-label { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+
+/* Hero visual */
+.hero-visual {
+  animation: fadeUp .8s .2s both;
+  position: relative;
+}
+.hero-card-stack { position: relative; height: 480px; }
+
+.med-card {
+  position: absolute;
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 1.4rem;
+  box-shadow: 0 12px 40px rgba(26,26,46,.12);
+  border: 1px solid rgba(26,26,46,.07);
+}
+.med-card-main {
+  width: 300px; top: 50px; right: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+.med-card-sm {
+  width: 200px;
+  background: var(--ink); color: white;
+}
+.med-card-sm-1 { top: 0; left: 0; animation: float 4s 1s ease-in-out infinite; }
+.med-card-sm-2 { bottom: 60px; left: 30px; animation: float 4s 2s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.card-img {
+  width: 100%; height: 140px;
+  background: linear-gradient(135deg, #C0392B22, #D4A84322);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; margin-bottom: 1rem;
+}
+.card-tag {
+  font-size: .7rem; font-weight: 600; letter-spacing: .05em;
+  color: var(--red); text-transform: uppercase; margin-bottom: .4rem;
+}
+.card-name { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
+.card-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--red);
+}
+.card-cond {
+  font-size: .72rem; color: var(--muted);
+  background: rgba(192,57,43,.08);
+  display: inline-block; padding: .15rem .5rem; border-radius: 50px; margin-left: .4rem;
+}
+.card-seller {
+  display: flex; align-items: center; gap: .5rem;
+  margin-top: .8rem; padding-top: .8rem;
+  border-top: 1px solid rgba(26,26,46,.08);
+}
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--red); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 700;
+}
+.seller-name { font-size: .78rem; font-weight: 500; }
+.verified { color: var(--gold); font-size: .75rem; }
+
+.sm-label { font-size: .7rem; opacity: .6; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .3rem; }
+.sm-val { font-size: 1.5rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+.sm-sub { font-size: .72rem; opacity: .7; margin-top: .1rem; }
+
+/* ── FEATURES ── */
+.section { padding: 5rem 5%; }
+.section-label {
+  font-size: .75rem; font-weight: 600; letter-spacing: .1em;
+  color: var(--red); text-transform: uppercase; margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+  line-height: 1.15; max-width: 560px;
+}
+.section-sub { color: var(--muted); margin-top: 1rem; max-width: 520px; line-height: 1.7; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem; margin-top: 3rem;
+}
+.feature-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(26,26,46,.08);
+  border-radius: 20px; padding: 2rem;
+  transition: transform .25s, box-shadow .25s;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,26,46,.1); }
+
+.feature-icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  background: rgba(192,57,43,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 1.2rem;
+}
+.feature-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .5rem; }
+.feature-card p { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+/* ── CATEGORIES ── */
+.cats-section { background: var(--ink); color: white; padding: 5rem 5%; }
+.cats-section .section-label { color: var(--gold); }
+.cats-section .section-title { color: white; }
+.cats-section .section-sub { color: rgba(255,255,255,.6); }
+
+.cats-grid {
+  display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem;
+}
+.cat-pill {
+  display: flex; align-items: center; gap: .6rem;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  color: white; padding: .7rem 1.4rem; border-radius: 50px;
+  font-size: .88rem; font-weight: 500; cursor: pointer;
+  transition: all .22s;
+}
+.cat-pill:hover { background: var(--red); border-color: var(--red); transform: scale(1.04); }
+.cat-pill .icon { font-size: 1.1rem; }
+
+/* ── HOW IT WORKS ── */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; }
+.step { text-align: center; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--red); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  margin: 0 auto 1.2rem;
+}
+.step h3 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+.step p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+.step-line {
+  display: none;
+}
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--red); color: white;
+  padding: 5rem 5%; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; top: -80px; left: -80px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,.06); border-radius: 50%;
+}
+.cta-banner::after {
+  content: '';
+  position: absolute; bottom: -100px; right: -60px;
+  width: 350px; height: 350px;
+  background: rgba(0,0,0,.1); border-radius: 50%;
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+  position: relative; z-index: 1;
+}
+.cta-banner p { margin-top: 1rem; opacity: .85; font-size: 1.05rem; position: relative; z-index: 1; }
+.cta-banner .btn-white {
+  display: inline-block;
+  margin-top: 2rem; position: relative; z-index: 1;
+  background: white; color: var(--red);
+  padding: .9rem 2.5rem; border-radius: 50px;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  transition: all .25s;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+.cta-banner .btn-white:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,.25); }
+
+/* ── FOOTER ── */
+footer {
+  background: #0F0F1E; color: rgba(255,255,255,.6);
+  padding: 3rem 5% 2rem;
+}
+.footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; margin-bottom: 2rem; }
+.footer-brand .logo-text { color: white; }
+.footer-brand p { margin-top: .7rem; font-size: .85rem; max-width: 250px; line-height: 1.6; }
+.footer-links h4 { color: white; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .8rem; }
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: .45rem; }
+.footer-links a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .85rem; transition: color .2s; }
+.footer-links a:hover { color: var(--red); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .8rem; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; padding-top: 6rem; }
+  .hero-visual { display: none; }
+  nav ul { display: none; }
+  .hero-stats { gap: 1.5rem; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">✚</div>
+    <div class="logo-text">Med<span>Market</span> <span style="font-size:.75em;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:500;">NWU</span></div>
+  </a>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Northwest University Kano · MBBS Marketplace</div>
+    <h1>Your Campus<br/><em>Medical Market,</em><br/>Reimagined.</h1>
+    <p>Buy and sell stethoscopes, textbooks, lab coats, and clinical tools — safely, within your university community. Monitored chats, verified sellers, zero hassle.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Browse Listings</a>
+      <a href="#" class="btn-secondary">Sell a Product</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Student Users</div>
+      </div>
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Active Listings</div>
+      </div>
+      <div>
+        <div class="stat-num">8</div>
+        <div class="stat-label">Product Categories</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+
+```
+  <!-- Small card 1 -->
+  <div class="med-card med-card-sm med-card-sm-1">
+    <div class="sm-label">Active Listings</div>
+    <div class="sm-val">128</div>
+    <div class="sm-sub" style="color:var(--gold);">↑ 12 this week</div>
+  </div>
+
+  <!-- Main card -->
+  <div class="med-card med-card-main">
+    <div class="card-img">🩺</div>
+    <div class="card-tag">Stethoscopes</div>
+    <div class="card-name">Littmann Classic III</div>
+    <div>
+      <span class="card-price">₦18,500</span>
+      <span class="card-cond">Used · Good</span>
+    </div>
+    <div class="card-seller">
+      <div class="avatar">AM</div>
+      <div>
+        <div class="seller-name">Aisha Musa</div>
+        <div class="verified">✦ Verified Student</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Small card 2 -->
+  <div class="med-card med-card-sm med-card-sm-2">
+    <div class="sm-label">Avg. Response</div>
+    <div class="sm-val">2 min</div>
+    <div class="sm-sub" style="color:rgba(255,255,255,.5);">Monitored chat</div>
+  </div>
+
+</div>
+```
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+  <div class="section-label">Why MedMarket NWU</div>
+  <h2 class="section-title">Built for MBBS Students, by Design.</h2>
+  <p class="section-sub">Everything you need to buy and sell medical supplies safely on campus — without the risk of unverified strangers or WhatsApp scams.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Monitored Chat</h3>
+      <p>All buyer–seller conversations are stored and moderated. Auto-filters catch phone numbers, scam keywords, and unsafe links before they reach you.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✅</div>
+      <h3>Verified Sellers</h3>
+      <p>Sellers earn a campus-verified badge after identity review. Know exactly who you're dealing with before you agree to anything.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h3>Contact Gating</h3>
+      <p>Phone numbers are never exposed publicly. Buyers request contact, sellers approve — keeping both parties safe until trust is established.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <h3>Smart Search & Filter</h3>
+      <p>Search by product name, filter by category, condition, or price range. Find exactly what you need in seconds.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⭐</div>
+      <h3>Ratings & Reviews</h3>
+      <p>Buyers rate sellers after every transaction. Build your reputation and make informed decisions based on real student feedback.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Admin Oversight</h3>
+      <p>A full moderation dashboard lets admins suspend accounts, delete listings, and review flagged chats in real time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="cats-section" id="categories">
+  <div class="section-label">Browse by Category</div>
+  <h2 class="section-title" style="color:white;">Every Tool a Medical Student Needs.</h2>
+  <p class="section-sub">From diagnostic kits to anatomy models — all listed by your fellow NWU students and verified suppliers.</p>
+  <div class="cats-grid">
+    <div class="cat-pill"><span class="icon">🩺</span> Stethoscopes</div>
+    <div class="cat-pill"><span class="icon">💉</span> Sphygmomanometers</div>
+    <div class="cat-pill"><span class="icon">🥼</span> Lab Coats & Scrubs</div>
+    <div class="cat-pill"><span class="icon">🧬</span> Anatomy Models</div>
+    <div class="cat-pill"><span class="icon">📚</span> Textbooks</div>
+    <div class="cat-pill"><span class="icon">🔬</span> Diagnostic Kits</div>
+    <div class="cat-pill"><span class="icon">🔪</span> Surgical Tools</div>
+    <div class="cat-pill"><span class="icon">📦</span> Others</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title">From Listing to Deal in 4 Steps.</h2>
+  <p class="section-sub">Whether you're buying or selling, MedMarket NWU makes campus transactions safe, transparent, and fast.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Register</h3>
+      <p>Sign up with your university email and get verified as an NWU student or seller.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Browse or List</h3>
+      <p>Buyers explore listings; sellers post products with photos, prices, and condition details.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Chat Safely</h3>
+      <p>Use monitored in-app messaging to negotiate. Contacts shared only after mutual agreement.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Transact</h3>
+      <p>Complete the deal offline on campus. Buyer rates the seller to build community trust.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+
+<section class="cta-banner">
+  <h2>Ready to Buy or Sell?</h2>
+  <p>Join hundreds of NWU medical students already using MedMarket.</p>
+  <a href="#" class="btn-white">Create Your Account →</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon" style="background:var(--red);">✚</div>
+        <div class="logo-text" style="color:white;">Med<span style="color:var(--red);">Market</span> NWU</div>
+      </div>
+      <p>The trusted campus marketplace for MBBS students at Northwest University Kano.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">Browse Products</a></li>
+        <li><a href="#">Sell on MedMarket</a></li>
+        <li><a href="#">Verified Sellers</a></li>
+        <li><a href="#">How It Works</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Report a User</a></li>
+        <li><a href="#">Report a Listing</a></li>
+        <li><a href="#">Contact Admin</a></li>
+        <li><a href="#">Safety Guidelines</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Account</h4>
+      <ul>
+        <li><a href="#">Register</a></li>
+        <li><a href="#">Login</a></li>
+        <li><a href="#">My Listings</a></li>
+        <li><a href="#">Messages</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MedMarket NWU. Built for Northwest University Kano.</span>
+    <span>Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+
+</body>
+</html>
